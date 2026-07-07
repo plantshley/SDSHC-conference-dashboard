@@ -61,10 +61,9 @@ export default function DemographicsSection({ surveyData }) {
       <text
         x={x}
         y={y}
-        fill="black"
         textAnchor={x > cx ? 'start' : 'end'}
         dominantBaseline="central"
-        style={{ fontSize: '13px', fontWeight: 600 }}
+        style={{ fontSize: '13px', fontWeight: 600, fill: 'var(--text-primary)' }}
       >
         {lines.map((line, index) => (
           <tspan key={index} x={x} dy={index === 0 ? 0 : 14}>
@@ -237,7 +236,7 @@ export default function DemographicsSection({ surveyData }) {
   return (
     <section>
       <h2>Attendee Demographics & Reach</h2>
-      <p style={{ fontSize: '13px', fontStyle: 'italic', color: '#666', marginTop: '-12px', marginBottom: '20px' }}>
+      <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
         Counts and percentages based on survey response data
       </p>
 
@@ -346,27 +345,27 @@ export default function DemographicsSection({ surveyData }) {
       <AttendeeSegmentationMatrix surveyData={surveyData} />
 
       <div className="insights-box" style={{
-        background: 'linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%)',
-        color: '#333',
+        background: 'var(--insight-gradient)',
+        color: 'var(--text-primary)',
         padding: '32px',
         borderRadius: '12px',
         marginTop: '32px',
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-        borderLeft: '6px solid #42A5F5'
+        boxShadow: '0 2px 8px var(--shadow-sm)',
+        borderLeft: '6px solid var(--insight-border)'
       }}>
-        <h3 style={{ color: '#1976D2', marginBottom: '20px' }}>Key Insights</h3>
+        <h3 style={{ color: 'var(--accent-strong)', marginBottom: '20px' }}>Key Insights</h3>
         <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>👥</span>
-            <strong style={{ color: '#1976D2' }}>Diverse Reach:</strong> Agricultural Producers (45.5%) and Conservation Professionals (29.5%) dominate, but diverse audience includes tribal land managers, biologists, students, and commercial operations
+            <strong style={{ color: 'var(--accent-strong)' }}>Diverse Reach:</strong> Agricultural Producers (44.8%) and Conservation Professionals (29.5%) dominate, but diverse audience includes tribal land managers, biologists, students, and commercial operations
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
-            <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🎓</span>
-            <strong style={{ color: '#1976D2' }}>Growing Student Engagement:</strong> Large increase in Students & Educators in 2025 (17.4% vs 3.6% in 2022)
+            <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🔄</span>
+            <strong style={{ color: 'var(--accent-strong)' }}>2026 Audience Shift:</strong> Land Managers & Owners jumped to 17.0% in 2026 (up from 7.3% in 2025), while Students & Educators dropped to 4.3% (down from 17.4% in 2025)
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>📊</span>
-            <strong style={{ color: '#1976D2' }}>Knowledge Correlation:</strong> Attendee type strongly correlates with knowledge gained - land managers/owners gain more knowledge than technical professionals
+            <strong style={{ color: 'var(--accent-strong)' }}>Knowledge Correlation:</strong> Attendee type strongly correlates with knowledge gained - land managers/owners gain more knowledge than technical professionals
           </li>
         </ul>
       </div>

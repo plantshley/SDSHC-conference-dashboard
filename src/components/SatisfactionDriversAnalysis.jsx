@@ -42,7 +42,7 @@ const CustomXAxisTick = ({ x, y, payload }) => {
   if (currentLine) lines.push(currentLine)
 
   return (
-    <text x={x} y={y + 8} textAnchor="middle" style={{ fontSize: '10px', fill: '#666' }}>
+    <text x={x} y={y + 8} textAnchor="middle" style={{ fontSize: '10px', fill: 'var(--chart-axis)' }}>
       {lines.map((line, index) => (
         <tspan key={index} x={x} dy={index === 0 ? 0 : 12}>
           {line}
@@ -218,7 +218,7 @@ export default function SatisfactionDriversAnalysis({ surveyData }) {
         {/* Satisfaction vs Knowledge Scatter */}
         <div className="chart-section">
           <h4 style={{ fontSize: '16px', marginBottom: '12px' }}>Satisfaction vs Knowledge Gain</h4>
-          <p style={{ fontSize: '12px', color: '#666', marginBottom: '12px' }}>
+          <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '12px' }}>
             Bubble size represents number of responses.
           </p>
           <ResponsiveContainer width="100%" height={350}>

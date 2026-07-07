@@ -1,24 +1,43 @@
+import { useState } from 'react'
 import { BarChart, Bar, PieChart, Pie, Cell, Area, ComposedChart, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import MapView from './MapView'
+import YearFilter from './YearFilter'
 
 const COLORS = ['#87CEEB', '#6A5ACD', '#9370DB', '#BA55D3', '#DA70D6', '#EE82EE', '#FF69B4', '#FF1493', '#FF6347', '#FA8072', '#FFB347', '#F0E68C', '#9ACD32', '#90EE90', '#00FA9A']
 
 // Distinct colors for top 5 states
 const TOP_STATE_COLORS = ['#87CEEB', '#BA55D3', '#FF69B4', '#FF6347', '#FFB347']
 
-export default function GeographySection({ geoStateOverall, geoStateByEvent, geoCityOverall }) {
+export default function GeographySection({ geoStateOverall, geoStateByEvent, geoCityOverall, geoCityByEvent }) {
+  const [selectedYear, setSelectedYear] = useState('all')
+
+  const availableYears = [...new Set(geoStateByEvent
+    .map(row => (row.event && row.event.match(/\d{4}/)) ? row.event.match(/\d{4}/)[0] : null)
+    .filter(Boolean))].sort()
+
+  const eventName = selectedYear === 'all' ? null : `${selectedYear} Soil Health Conference`
+
+  // Data source: all-years overall CSVs, or a single event's rows when a year is selected
+  const stateSource = eventName
+    ? geoStateByEvent.filter(row => row.event === eventName)
+    : geoStateOverall
+  const citySource = eventName
+    ? (geoCityByEvent || []).filter(row => row.Event === eventName)
+    : geoCityOverall
+
   // Top 15 states - exclude international countries
-  const topStates = geoStateOverall
+  const topStates = stateSource
     .filter(row => row.State_Name && row.State_Name !== '' && (!row.Country || row.Country === 'USA'))
-    .slice(0, 15)
     .map(row => ({
       state: row.State_Name || row.state,
       count: parseInt(row.Count),
       percentage: row.Percentage
     }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 15)
 
-  // International attendance - use geoStateByEvent to get year information
-  const international = geoStateByEvent.filter(row => row.Country && row.Country !== 'USA')
+  // International attendance - use geoStateByEvent (optionally filtered to the selected event)
+  const international = geoStateByEvent.filter(row => row.Country && row.Country !== 'USA' && (!eventName || row.event === eventName))
 
   const countryNames = {
     'CZ': 'Czech Republic',
@@ -32,7 +51,9 @@ export default function GeographySection({ geoStateOverall, geoStateByEvent, geo
     'NI': 'Nicaragua',
     'UA': 'Ukraine',
     'EG': 'Egypt',
-    'CA': 'Canada'
+    'CA': 'Canada',
+    'GE': 'Georgia',
+    'NG': 'Nigeria'
   }
 
   const countryData = {}
@@ -61,17 +82,18 @@ export default function GeographySection({ geoStateOverall, geoStateByEvent, geo
     .sort((a, b) => b.count - a.count)
 
   // Top 15 cities
-  const topCities = geoCityOverall
+  const topCities = citySource
     .filter(row => row.City && row.City !== '')
-    .slice(0, 15)
     .map(row => ({
       city: (row.Full_Location || (row.City + ', ' + row.State)).replace(', USA', ''),
       count: parseInt(row.Count),
       percentage: row.Percentage
     }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 15)
 
-  // State trends - Calculate top 5 states by total attendance
-  const years = ['2022 Soil Health Conference', '2023 Soil Health Conference', '2024 Soil Health Conference', '2025 Soil Health Conference']
+  // State trends (always all years) - derive event labels dynamically so new years appear
+  const years = [...new Set(geoStateByEvent.map(row => row.event).filter(e => e && /\d{4}/.test(e)))].sort()
 
   // Calculate total attendance per state across all years
   const stateTotals = {}
@@ -187,9 +209,11 @@ export default function GeographySection({ geoStateOverall, geoStateByEvent, geo
   return (
     <section>
       <h2>Geographic Reach</h2>
-      <p style={{ fontSize: '13px', fontStyle: 'italic', color: '#666', marginTop: '-12px', marginBottom: '20px' }}>
+      <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
         Counts and percentages based on ticket registration data
       </p>
+
+      <YearFilter years={availableYears} selected={selectedYear} onChange={setSelectedYear} />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', marginBottom: '24px' }}>
         {/* Top States */}
@@ -233,7 +257,7 @@ export default function GeographySection({ geoStateOverall, geoStateByEvent, geo
         {/* International Attendance */}
         <div className="chart-section">
           <h3>International Attendance</h3>
-          <p style={{ fontSize: '12px', color: '#666', marginBottom: '12px', fontWeight: 400, textAlign: 'center' }}>
+          <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '12px', fontWeight: 400, textAlign: 'center' }}>
             with attendees visiting from many countries, including:
           </p>
           <ResponsiveContainer width="100%" height={370}>
@@ -269,10 +293,10 @@ export default function GeographySection({ geoStateOverall, geoStateByEvent, geo
         {/* South Dakota Regional Distribution Map */}
         <div className="chart-section" style={{ padding: '16px' }}>
           <h3 style={{ marginBottom: '6px', marginTop: '0' }}>South Dakota Regional Distribution</h3>
-          <p style={{ fontSize: '14px', color: '#666', marginBottom: '10px' }}>
+          <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '10px' }}>
             Interactive map of South Dakota cities. Circle size represents ticket registration counts.
           </p>
-          <MapView geoCityOverall={geoCityOverall} />
+          <MapView geoCityOverall={citySource} />
         </div>
 
         {/* State Trends */}
@@ -315,27 +339,27 @@ export default function GeographySection({ geoStateOverall, geoStateByEvent, geo
       </div>
 
       <div className="insights-box" style={{
-        background: 'linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%)',
-        color: '#333',
+        background: 'var(--insight-gradient)',
+        color: 'var(--text-primary)',
         padding: '32px',
         borderRadius: '12px',
         marginTop: '32px',
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-        borderLeft: '6px solid #42A5F5'
+        boxShadow: '0 2px 8px var(--shadow-sm)',
+        borderLeft: '6px solid var(--insight-border)'
       }}>
-        <h3 style={{ color: '#1976D2', marginBottom: '20px' }}>Key Insights</h3>
+        <h3 style={{ color: 'var(--accent-strong)', marginBottom: '20px' }}>Key Insights</h3>
         <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🏘️</span>
-            <strong style={{ color: '#1976D2' }}>Exceptional Reach:</strong> Attendees from over 260 communities, 48 states & provinces, and 14 countries - from local South Dakota to Morocco, Greece, India, and Fiji
+            <strong style={{ color: 'var(--accent-strong)' }}>Exceptional Reach:</strong> Attendees from over 260 cities, 48 states & provinces, and 16 countries - from local South Dakota to Morocco, Greece, India, Fiji, and Nigeria
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🗺️</span>
-            <strong style={{ color: '#1976D2' }}>Regional Leader:</strong> South Dakota dominates with 56% of registrations, followed by Missouri, Minnesota, and Nebraska
+            <strong style={{ color: 'var(--accent-strong)' }}>Regional Leader:</strong> South Dakota dominates with 63% of attendees, followed by Minnesota, Missouri, and Nebraska
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>📈</span>
-            <strong style={{ color: '#1976D2' }}>Growing Attendance:</strong> Overall increasing attendance from 251 (2022) to 391 (2025), though survey response rate declining
+            <strong style={{ color: 'var(--accent-strong)' }}>Stable Attendance:</strong> Attendance grew from 251 (2022) to a peak of 391 (2025) then 353 (2026), though survey response rate is declining
           </li>
         </ul>
       </div>
@@ -347,7 +371,7 @@ export default function GeographySection({ geoStateOverall, geoStateByEvent, geo
       }}>
         <div style={{
           padding: '20px 80px',
-          background: 'linear-gradient(270deg, #90CAF9, #9FA8DA, #BA68C8, #CE93D8, #F48FB1, #FF80AB, #90CAF9, #9FA8DA)',
+          background: 'var(--header-gradient)',
           backgroundSize: '700% 100%',
           animation: 'gradientShift 20s linear infinite',
           borderRadius: '12px',
@@ -388,7 +412,7 @@ export default function GeographySection({ geoStateOverall, geoStateByEvent, geo
                 style={{
                   display: 'inline-block',
                   padding: '10px 24px',
-                  background: 'white',
+                  background: 'var(--surface)',
                   color: '#BA68C8',
                   fontSize: '14px',
                   fontWeight: 600,

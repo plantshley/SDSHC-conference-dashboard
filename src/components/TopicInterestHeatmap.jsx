@@ -57,7 +57,7 @@ export default function TopicInterestHeatmap({ surveyData }) {
 
   // Color intensity function - pink to blue gradient
   const getColor = (percentage) => {
-    if (!percentage || percentage === 0) return '#f5f5f5'
+    if (!percentage || percentage === 0) return 'var(--surface-alt)'
     const intensity = percentage / maxPercentage
     // From light pink (#FFC0CB) to blue (#4682B4)
     const r = Math.round(255 - (255 - 70) * intensity)
@@ -69,7 +69,7 @@ export default function TopicInterestHeatmap({ surveyData }) {
   return (
     <div className="chart-section" style={{ marginTop: '24px' }}>
       <h3>Topic Interest Heatmap</h3>
-      <p style={{ fontSize: '13px', color: '#666', marginBottom: '16px' }}>
+      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '16px' }}>
         Values represent percentage of each attendee type interested in each topic. Darker shades indicate higher interest levels.
       </p>
       <div style={{ overflowX: 'auto' }}>
@@ -79,7 +79,7 @@ export default function TopicInterestHeatmap({ surveyData }) {
           fontSize: '12px',
           minWidth: '800px',
           tableLayout: 'fixed',
-          background: 'white'
+          background: 'var(--surface)'
         }}>
           <thead>
             <tr>
@@ -91,7 +91,7 @@ export default function TopicInterestHeatmap({ surveyData }) {
                 width: '180px',
                 position: 'sticky',
                 left: 0,
-                background: 'white',
+                background: 'var(--surface)',
                 zIndex: 10
               }}>Topic</th>
               {types.map(type => {
@@ -135,7 +135,7 @@ export default function TopicInterestHeatmap({ surveyData }) {
                   fontWeight: 500,
                   position: 'sticky',
                   left: 0,
-                  background: 'white',
+                  background: 'var(--surface)',
                   zIndex: 5,
                   height: '44px',
                   maxHeight: '44px',

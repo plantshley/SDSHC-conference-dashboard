@@ -1,166 +1,67 @@
 # Deployment Guide
 
-## Local Testing
+This is a **React + Vite** single-page app. It builds to static files in `dist/` and is hosted on **GitHub Pages** under the base path `/SDSHC-conference-dashboard/` (configured in `vite.config.js`).
 
-### View Dashboard Locally
-
-1. **Start the local server:**
-   ```bash
-   python -m http.server 8000
-   ```
-
-2. **Open in browser:**
-   ```
-   http://localhost:8000/
-   ```
-   or
-   ```
-   http://localhost:8000/dashboard.html
-   ```
-
-3. **Stop the server:** Press `Ctrl+C` in the terminal
-
-### Alternative (without server):
-You can also just double-click `index.html` or `dashboard.html` to open directly in your browser, though a local server is recommended for proper CSV loading.
-
----
-
-## GitHub Pages Deployment
-
-### Initial Setup
-
-1. **Ensure you're on the main branch:**
-   ```bash
-   git branch
-   ```
-
-2. **Add and commit all files:**
-   ```bash
-   git add .
-   git commit -m "Add SD Soil Health Coalition conference dashboard"
-   git push origin main
-   ```
-
-3. **Enable GitHub Pages:**
-   - Go to your GitHub repository
-   - Click **Settings** (top menu)
-   - Click **Pages** (left sidebar)
-   - Under "Source", select:
-     - Branch: `main`
-     - Folder: `/ (root)`
-   - Click **Save**
-
-4. **Wait 1-2 minutes**, then visit:
-   ```
-   https://YOUR-USERNAME.github.io/SDSHC-conference-dashboard/
-   ```
-
-### Updating the Dashboard
-
-After making changes:
+## Local Development
 
 ```bash
-git add .
-git commit -m "Update dashboard visualizations"
-git push origin main
+npm install      # install dependencies (first time)
+npm run dev      # start the Vite dev server (hot reload)
 ```
 
-GitHub Pages will automatically rebuild (takes 1-2 minutes).
+Vite prints a local URL (e.g. `http://localhost:5173/SDSHC-conference-dashboard/`). Data CSVs are served from `public/` during dev, so no separate server is needed.
 
----
+To preview an exact production build locally:
 
-## File Structure (GitHub Pages Compatible)
-
-```
-SDSHC-conference-dashboard/
-├── index.html                           ← Homepage (GitHub Pages default)
-├── dashboard.html                       ← Same content as index.html
-├── styles.css                          ← Dashboard styling
-├── dashboard.js                        ← Data processing & visualizations
-├── soil_health_survey_enhanced.csv     ← Survey data
-├── README.md                           ← Documentation
-└── DEPLOYMENT.md                       ← This file
+```bash
+npm run build
+npm run preview
 ```
 
-**Note:** `index.html` and `dashboard.html` are identical. `index.html` is the standard GitHub Pages entry point.
+## Deployment
 
----
+There are two paths to production. **Both build the same `dist/` and publish to GitHub Pages** — pick one.
 
-## Custom Domain (Optional)
+### 1. GitHub Actions (automatic, recommended)
 
-To use a custom domain like `dashboard.sdsoilhealth.org`:
+`.github/workflows/deploy.yml` runs on every push to `main` (and can be triggered manually via *Actions → Deploy to GitHub Pages → Run workflow*). It:
 
-1. **In GitHub Settings → Pages:**
-   - Enter your custom domain
-   - Check "Enforce HTTPS"
+1. checks out the repo and sets up Node 20,
+2. runs `npm ci` and `npm run build`,
+3. adds a `.nojekyll` file (so Pages serves the Vite `assets/` folder as-is),
+4. uploads `dist/` and deploys it to the `github-pages` environment.
 
-2. **Update DNS records with your domain provider:**
-   ```
-   Type: CNAME
-   Name: dashboard (or subdomain of choice)
-   Value: YOUR-USERNAME.github.io
-   ```
+One-time repo setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-3. **Wait for DNS propagation** (can take up to 24 hours)
+After a push, watch the **Actions** tab; the site updates at:
 
----
+```
+https://plantshley.github.io/SDSHC-conference-dashboard/
+```
+
+### 2. Manual (`gh-pages` branch)
+
+```bash
+npm run deploy
+```
+
+This runs the `predeploy` build and pushes `dist/` to a `gh-pages` branch via the `gh-pages` package. If you use this path, set **Settings → Pages → Source: Deploy from a branch → `gh-pages` / root**.
+
+> Don't mix the two sources. Using GitHub Actions is recommended; the `npm run deploy` script is a fallback.
+
+## Project / Build Notes
+
+- **Base path**: `base: '/SDSHC-conference-dashboard/'` in `vite.config.js`. If the repo is renamed, update this or asset URLs will 404 on Pages.
+- **Static data**: everything in `public/` (including `public/2022-2026/`) is copied verbatim into `dist/`. The app fetches CSVs and the metric-tables PDF from `import.meta.env.BASE_URL + '2022-2026/...'`.
+- **`.nojekyll`**: required so GitHub Pages doesn't strip the hashed `assets/` directory. The Actions workflow creates it; `gh-pages` deploys already include it if present in `dist/`.
 
 ## Troubleshooting
 
-### Dashboard doesn't load data
-- **Check browser console** (F12) for errors
-- **Ensure CSV file path** is correct in `dashboard.js`
-- **GitHub Pages limitation:** Make sure repository is public (or you have GitHub Pro for private repos)
+- **Blank page / 404 on assets after deploy** — almost always a base-path mismatch. Confirm `vite.config.js` `base` matches the repo name and that `.nojekyll` is present in the published output.
+- **Data doesn't load (CSV 404)** — check the browser console/network tab. Paths are relative to the base URL; confirm the files exist under `public/2022-2026/` and that the filenames in `src/App.jsx` match exactly.
+- **Fonts don't change in "Tracker" mode** — the Google Fonts `<link>` in `index.html` must load (needs internet); check the network tab for `fonts.googleapis.com`.
+- **Actions deploy fails** — ensure Pages source is set to "GitHub Actions" and the workflow has `pages: write` / `id-token: write` permissions (already set in `deploy.yml`).
 
-### Charts not rendering
-- **Check internet connection** - Chart.js loads from CDN
-- **Verify browser supports ES6** - Use modern browser (Chrome, Firefox, Safari, Edge)
+## Privacy
 
-### 404 Error on GitHub Pages
-- **Wait 2-3 minutes** after pushing - initial build takes time
-- **Check repository name** matches URL
-- **Verify `index.html` exists** in root directory
-
-### CSV encoding issues
-- **Ensure CSV is UTF-8 encoded**
-- **Check for line break issues** in data (rows 137-138, 308-309 have issues)
-
----
-
-## Performance Notes
-
-- Dashboard loads ~65KB CSV file
-- Chart.js libraries loaded from CDN (~200KB)
-- **Total page load:** ~300-400KB
-- **Load time:** < 2 seconds on typical connection
-
----
-
-## Browser Compatibility
-
-Tested and working on:
-- ✅ Chrome 90+
-- ✅ Firefox 88+
-- ✅ Safari 14+
-- ✅ Edge 90+
-
-Not recommended:
-- ❌ Internet Explorer (not supported)
-
----
-
-## Security & Privacy
-
-- **No server-side processing** - 100% client-side JavaScript
-- **No data tracking** - No analytics or cookies
-- **No external API calls** - Except Chart.js CDN for visualizations
-- **Data stays local** - CSV loaded directly from same domain
-
----
-
-## Questions?
-
-Contact SD Soil Health Coalition:
-- Email: sdsoilhealth@gmail.com
-- Phone: (605) 280-4190
-- Website: https://www.sdsoilhealthcoalition.org
+100% client-side; no backend, analytics, or cookies. The only external requests are OpenStreetMap map tiles (Leaflet) and Google Fonts.

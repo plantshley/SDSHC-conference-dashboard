@@ -3,16 +3,13 @@ import { getTopicColor } from '../constants/topicColors'
 import './TopicEvolutionNetwork.css'
 
 export default function TopicEvolutionNetwork({ surveyData }) {
-  const [selectedYear, setSelectedYear] = useState('all')
   const [hoveredNode, setHoveredNode] = useState(null)
   const width = 1100
   const height = 700
 
-  // Extract topic co-occurrences
+  // Extract topic co-occurrences (data is already year-filtered by the parent)
   const getTopicData = () => {
-    const filteredData = selectedYear === 'all'
-      ? surveyData
-      : surveyData.filter(row => String(row.year) === selectedYear)
+    const filteredData = surveyData
 
     // Count individual topic frequencies
     const topicCounts = {}
@@ -105,33 +102,16 @@ export default function TopicEvolutionNetwork({ surveyData }) {
     return `rgb(${greyValue}, ${greyValue}, ${greyValue})`
   }
 
-  const years = ['all', ...new Set(surveyData.map(row => String(row.year)).filter(y => y && y !== 'null'))].sort()
-
   return (
     <div className="chart-section" style={{ marginTop: '24px' }}>
       <h3>Topic Evolution Network</h3>
-      <p style={{ fontSize: '14px', color: '#666', marginBottom: '16px' }}>
+      <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '16px' }}>
         Shows which topics are mentioned together. Node size represents topic frequency, edge thickness shows co-mention strength.
       </p>
 
-      <div style={{ marginBottom: '8px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-        {years.map(year => (
-          <button
-            key={year}
-            onClick={() => setSelectedYear(year)}
-            className={`year-filter-btn ${selectedYear === year ? 'active' : ''}`}
-          >
-            <div className="year-filter-btn-inner">
-              {year === 'all' ? 'All Years' : year}
-              <div className="year-filter-btn-shine" />
-            </div>
-          </button>
-        ))}
-      </div>
-
       {nodes.length === 0 ? (
-        <div style={{ padding: '40px', textAlign: 'center', color: '#666' }}>
-          No sufficient topic co-occurrence data for selected year
+        <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)' }}>
+          No sufficient topic co-occurrence data for the selected year
         </div>
       ) : (
         <div style={{ position: 'relative', overflow: 'visible', display: 'flex', justifyContent: 'center' }}>
@@ -141,11 +121,11 @@ export default function TopicEvolutionNetwork({ surveyData }) {
               top: `${(hoveredNode.y - 120) * (520 / 520) - 80}px`,
               left: `50%`,
               transform: `translateX(calc(-50% + ${hoveredNode.x - (width / 2)}px))`,
-              background: 'white',
+              background: 'var(--tooltip-bg)',
               padding: '10px 14px',
               borderRadius: '6px',
-              boxShadow: '0 2px 12px rgba(0,0,0,0.2)',
-              border: '1px solid #e0e0e0',
+              boxShadow: '0 2px 12px var(--shadow-md)',
+              border: '1px solid var(--border)',
               pointerEvents: 'none',
               zIndex: 1000,
               fontSize: '13px',
@@ -153,11 +133,11 @@ export default function TopicEvolutionNetwork({ surveyData }) {
               maxWidth: '320px',
               whiteSpace: 'normal'
             }}>
-              <div style={{ marginBottom: '4px', color: '#333', fontWeight: 600 }}>{hoveredNode.id}</div>
-              <div style={{ color: '#666', fontSize: '12px', fontWeight: 400 }}>{hoveredNode.count} mentions</div>
+              <div style={{ marginBottom: '4px', color: 'var(--text-primary)', fontWeight: 600 }}>{hoveredNode.id}</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '12px', fontWeight: 400 }}>{hoveredNode.count} mentions</div>
               {hoveredNode.id === 'Other Topics' && (
-                <div style={{ color: '#666', fontSize: '11px', marginTop: '6px', fontStyle: 'italic', fontWeight: 400, lineHeight: '1.4' }}>
-                  Includes gardening/urban ag, beginning farming/getting started, specialty crops & methods, etc.
+                <div style={{ color: 'var(--text-secondary)', fontSize: '11px', marginTop: '6px', fontStyle: 'italic', fontWeight: 400, lineHeight: '1.4' }}>
+                  Miscellaneous topics that don't fit the other categories
                 </div>
               )}
             </div>
@@ -166,7 +146,7 @@ export default function TopicEvolutionNetwork({ surveyData }) {
             width={width}
             height={520}
             viewBox="0 120 1100 520"
-            style={{ background: 'white', borderRadius: '8px' }}
+            style={{ background: 'var(--surface)', borderRadius: '8px' }}
           >
             {/* Draw edges */}
             <g>
@@ -206,7 +186,7 @@ export default function TopicEvolutionNetwork({ surveyData }) {
                       r={radius}
                       fill={color}
                       opacity={0.85}
-                      stroke="white"
+                      stroke="var(--surface)"
                       strokeWidth={3}
                       style={{ cursor: 'pointer' }}
                       onMouseEnter={() => setHoveredNode(node)}
@@ -241,7 +221,7 @@ export default function TopicEvolutionNetwork({ surveyData }) {
                       textAnchor="middle"
                       fontSize="11px"
                       fontWeight="600"
-                      fill="#333"
+                      style={{ fill: 'var(--text-primary)' }}
                     >
                       {node.label}
                     </text>
@@ -253,7 +233,7 @@ export default function TopicEvolutionNetwork({ surveyData }) {
         </div>
       )}
 
-      <div style={{ marginTop: '8px', padding: '12px', background: '#f5f5f5', borderRadius: '8px' }}>
+      <div style={{ marginTop: '8px', padding: '12px', background: 'var(--surface-alt)', borderRadius: '8px' }}>
         <p style={{ fontSize: '13px', margin: '4px 0' }}>
           <strong>How to read:</strong> Each circle represents a topic (size = frequency).
           Lines connect topics mentioned together by attendees (thickness = co-mention frequency).

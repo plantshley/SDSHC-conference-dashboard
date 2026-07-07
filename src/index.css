@@ -1,25 +1,112 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* ---- Font scheme: "Classic" (default system stack) ---- */
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-heading: var(--font-body);
+  --font-subheading: var(--font-body);
+  --font-title: var(--font-body);
+
+  /* ---- Color tokens: light mode (default) ---- */
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-alt: #f5f7fa;
+  --surface-gradient: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #888888;
+  --border: #e0e0e0;
+  --shadow-sm: rgba(0, 0, 0, 0.1);
+  --shadow-md: rgba(0, 0, 0, 0.15);
+  --accent: #42a5f5;
+  --accent-strong: #1976d2;
+  --accent-soft-bg: #e3f2fd;
+  --accent-soft-hover: #bbdefb;
+  --nav-active: #90caf9;
+  --insight-gradient: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+  --insight-border: #42a5f5;
+  --card-highlight-gradient: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  --tooltip-bg: #ffffff;
+  --footer-bg: #333333;
+  --footer-text: #ffffff;
+  --chart-grid: #cccccc;
+  --chart-axis: #666666;
+  /* Brand header / CTA gradient */
+  --header-gradient: linear-gradient(270deg, #90caf9, #9fa8da, #ba68c8, #ce93d8, #f48fb1, #ff80ab, #90caf9, #9fa8da);
+  /* "Strongest Connections" cards */
+  --conn-blue-bg: linear-gradient(90deg, #e3f2fd 0%, #bbdefb 100%);
+  --conn-purple-bg: linear-gradient(90deg, #f3e5f5 0%, #e1bee7 100%);
+  --conn-pink-bg: linear-gradient(90deg, #fce4ec 0%, #f8bbd0 100%);
+  --conn-text: #333333;
+  --conn-text-muted: #666666;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+/* ---- Color tokens: dark mode ---- */
+[data-theme="dark"] {
+  --bg: #15151f;
+  --surface: #20202c;
+  --surface-alt: #1a1a24;
+  --surface-gradient: linear-gradient(135deg, #20202c 0%, #191922 100%);
+  --text-primary: #e4e4ec;
+  --text-secondary: #a8a8b8;
+  --text-muted: #7a7a8a;
+  --border: #33333f;
+  --shadow-sm: rgba(0, 0, 0, 0.45);
+  --shadow-md: rgba(0, 0, 0, 0.6);
+  --accent: #64b5f6;
+  --accent-strong: #90caf9;
+  --accent-soft-bg: #1e2d3f;
+  --accent-soft-hover: #274056;
+  --nav-active: #3d6fa0;
+  --insight-gradient: linear-gradient(135deg, #1c2634 0%, #2a1f38 100%);
+  --insight-border: #64b5f6;
+  --card-highlight-gradient: linear-gradient(135deg, #1e2d3f 0%, #274056 100%);
+  --tooltip-bg: #2a2a38;
+  --footer-bg: #0f0f17;
+  --footer-text: #e4e4ec;
+  --chart-grid: #3a3a48;
+  --chart-axis: #a8a8b8;
+  /* Muted, deep jewel-tone gradient so the header/CTA aren't glaring in dark mode */
+  --header-gradient: linear-gradient(270deg, #21384f, #2a2e50, #3b2a4c, #432744, #4a2a3d, #3a2b50, #21384f, #2a2e50);
+  --conn-blue-bg: linear-gradient(90deg, #1c2b3d 0%, #24384f 100%);
+  --conn-purple-bg: linear-gradient(90deg, #2a1f38 0%, #34264a 100%);
+  --conn-pink-bg: linear-gradient(90deg, #3a1f2c 0%, #4a2636 100%);
+  --conn-text: #e4e4ec;
+  --conn-text-muted: #a8a8b8;
 }
-a:hover {
-  color: #535bf2;
+
+/* ---- Font scheme: "Mono" (Silkscreen headings + JetBrains Mono body) ---- */
+[data-font="mono"] {
+  --font-body: 'JetBrains Mono', monospace;
+  --font-subheading: 'JetBrains Mono', monospace;
+  --font-heading: 'Silkscreen', cursive;
+  --font-title: 'Silkscreen', cursive;
+}
+
+/* Silkscreen only ships a regular weight — never render it bold/synthesized */
+[data-font="mono"] .dashboard-header h1,
+[data-font="mono"] section h2,
+[data-font="mono"] .chart-section h3,
+[data-font="mono"] .funding-summary h3,
+[data-font="mono"] .funding-by-source h3,
+[data-font="mono"] .bmp-utilization h3,
+[data-font="mono"] .nav-tab-btn {
+  font-weight: 400;
+}
+
+/* ---- Font scheme: "Browser" (native browser default) ---- */
+[data-font="browser"] {
+  --font-body: initial;
+  --font-heading: initial;
+  --font-subheading: initial;
+  --font-title: initial;
 }
 
 body {
@@ -27,41 +114,4 @@ body {
   padding: 0;
   min-width: 320px;
   min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
 }

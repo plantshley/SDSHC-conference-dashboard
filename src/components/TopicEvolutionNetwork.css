@@ -17,18 +17,18 @@
   justify-content: center;
   padding: 12px 24px;
   border-radius: 12px;
-  background: #E3F2FD;
-  color: #1976D2;
+  background: var(--accent-soft-bg);
+  color: var(--accent-strong);
   overflow: hidden;
   transition: background-color 0.3s, color 0.3s;
 }
 
 .year-filter-btn:hover .year-filter-btn-inner {
-  background: #BBDEFB;
+  background: var(--accent-soft-hover);
 }
 
 .year-filter-btn.active .year-filter-btn-inner {
-  background: #90CAF9;
+  background: var(--nav-active);
   color: white;
 }
 

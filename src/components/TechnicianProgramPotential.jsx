@@ -46,6 +46,11 @@ const getLikelihoodColor = (type, likelihood) => {
 export default function TechnicianProgramPotential({ surveyData }) {
   // Calculate flows: Attendee Type -> Technician Interest -> Implementation Likelihood
 
+  // Overall interested share (of applicable respondents) for the current filter
+  const applicable = surveyData.filter(row => row.Technician_Interest_Score !== null && row.Technician_Interest_Score !== undefined && row.Technician_Interest_Score !== '')
+  const interestedCount = applicable.filter(row => row.Technician_Interest_Score >= 3).length
+  const interestedPct = applicable.length ? Math.round((interestedCount / applicable.length) * 100) : 0
+
   // Step 1: Group by Attendee Type and Technician Interest
   const typeInterestData = {}
   surveyData.forEach(row => {
@@ -149,14 +154,14 @@ export default function TechnicianProgramPotential({ surveyData }) {
   return (
     <div style={{ marginTop: '24px' }}>
       <h3 style={{ marginBottom: '16px' }}>Technician Program Potential Flow Analysis</h3>
-      <p style={{ fontSize: '14px', color: '#666', marginBottom: '24px' }}>
+      <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '24px' }}>
         Flow analysis showing which attendee types are interested in technician assistance and their likelihood to implement changes.
       </p>
 
       {/* Detailed Flow - Type to Likelihood (for interested respondents) */}
       <div className="chart-section">
         <h4 style={{ fontSize: '16px', marginBottom: '12px' }}>Detailed Flow: Interested Attendees by Type & Implementation Likelihood</h4>
-        <p style={{ fontSize: '13px', color: '#666', marginBottom: '12px' }}>
+        <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '12px' }}>
           Colors represent attendee types, with lighter shades indicating lower implementation likelihood.
         </p>
         <ResponsiveContainer width="100%" height={450}>
@@ -164,7 +169,7 @@ export default function TechnicianProgramPotential({ surveyData }) {
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis
               type="number"
-              label={{ value: 'Percentage of all respondents interested in technician assistance (48% of all survey respondents)', position: 'insideBottom', offset: -10, style: { fontSize: '14px' } }}
+              label={{ value: `Percentage of respondents interested in technician assistance (${interestedPct}% of applicable respondents)`, position: 'insideBottom', offset: -10, style: { fontSize: '14px' } }}
               style={{ fontSize: '13px' }}
             />
             <YAxis

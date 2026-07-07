@@ -3,18 +3,19 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Responsi
 export default function OverviewSection({ surveyData }) {
   // Prepare attendance data
   const attendanceData = [
-    { year: '2022', registrations: 251, responses: 0 },
-    { year: '2023', registrations: 254, responses: 102 },
-    { year: '2024', registrations: 307, responses: 149 },
-    { year: '2025', registrations: 391, responses: 68 }
+    { year: '2022', registrations: 251, responses: 83 },
+    { year: '2023', registrations: 354, responses: 101 },
+    { year: '2024', registrations: 307, responses: 66 },
+    { year: '2025', registrations: 391, responses: 69 },
+    { year: '2026', registrations: 353, responses: 47 }
   ]
 
-  // Correlation data from the metric tables
+  // Correlation data from the metric tables (2022-2026)
   const correlationData = [
-    { pair: 'Satisfaction & Knowledge Gain', correlation: 0.72 },
-    { pair: 'Technician Interest & Implement Likelihood', correlation: 0.68 },
-    { pair: 'Satisfaction & Implement Likelihood', correlation: 0.58 },
-    { pair: 'Knowledge Gain & Implement Likelihood', correlation: 0.54 }
+    { pair: 'Knowledge Gain & Satisfaction', correlation: 0.48 },
+    { pair: 'Implement Likelihood & Satisfaction', correlation: 0.35 },
+    { pair: 'Implement Likelihood & Knowledge Gain', correlation: 0.31 },
+    { pair: 'Technician Interest & Implement Likelihood', correlation: 0.24 }
   ]
 
   const CustomTooltip = ({ active, payload }) => {
@@ -64,7 +65,7 @@ export default function OverviewSection({ surveyData }) {
             <Legend
               verticalAlign="top"
               height={36}
-              wrapperStyle={{ fontSize: '13px', fontWeight: 600, color: '#333' }}
+              wrapperStyle={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}
             />
             <Line
               type="monotone"
@@ -88,14 +89,14 @@ export default function OverviewSection({ surveyData }) {
 
       <div className="chart-section" style={{ marginTop: '32px' }}>
         <h3>Strongest Connections in Conference Impact</h3>
-        <p style={{ fontSize: '14px', color: '#666', marginBottom: '16px' }}>
-          The conference creates a positive cycle - satisfaction, learning, and action reinforce each other. Attendees who learn more are more sasisfied and more likely to make changes on their operations based on what they've learned.
+        <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '16px' }}>
+          The conference creates a positive cycle - satisfaction, learning, and action reinforce each other. Attendees who learn more are more satisfied and more likely to make changes on their operations based on what they've learned.
         </p>
 
         <div style={{ display: 'grid', gap: '12px' }}>
           {/* Top 4 strongest correlations */}
           <div style={{
-            background: 'linear-gradient(90deg, #E3F2FD 0%, #BBDEFB 100%)',
+            background: 'var(--conn-blue-bg)',
             borderRadius: '8px',
             padding: '16px 20px',
             display: 'flex',
@@ -105,10 +106,10 @@ export default function OverviewSection({ surveyData }) {
           }}>
             <div style={{ fontSize: '24px' }}>📚</div>
             <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 600, color: '#333', marginBottom: '4px' }}>
+              <div style={{ fontWeight: 600, color: 'var(--conn-text)', marginBottom: '4px' }}>
                 Knowledge Gained ⟷ Satisfaction
               </div>
-              <div style={{ fontSize: '12px', color: '#666' }}>
+              <div style={{ fontSize: '12px', color: 'var(--conn-text-muted)' }}>
                 Very Strong Connection - Learning more leads to higher satisfaction
               </div>
             </div>
@@ -126,7 +127,7 @@ export default function OverviewSection({ surveyData }) {
           </div>
 
           <div style={{
-            background: 'linear-gradient(90deg, #F3E5F5 0%, #E1BEE7 100%)',
+            background: 'var(--conn-purple-bg)',
             borderRadius: '8px',
             padding: '16px 20px',
             display: 'flex',
@@ -136,10 +137,10 @@ export default function OverviewSection({ surveyData }) {
           }}>
             <div style={{ fontSize: '24px' }}>🌱</div>
             <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 600, color: '#333', marginBottom: '4px' }}>
+              <div style={{ fontWeight: 600, color: 'var(--conn-text)', marginBottom: '4px' }}>
                 Implementation Intention ⟷ Satisfaction
               </div>
-              <div style={{ fontSize: '12px', color: '#666' }}>
+              <div style={{ fontSize: '12px', color: 'var(--conn-text-muted)' }}>
                 Strong Connection - Satisfied attendees plan to make changes
               </div>
             </div>
@@ -157,7 +158,7 @@ export default function OverviewSection({ surveyData }) {
           </div>
 
           <div style={{
-            background: 'linear-gradient(90deg, #F3E5F5 0%, #E1BEE7 100%)',
+            background: 'var(--conn-purple-bg)',
             borderRadius: '8px',
             padding: '16px 20px',
             display: 'flex',
@@ -167,10 +168,10 @@ export default function OverviewSection({ surveyData }) {
           }}>
             <div style={{ fontSize: '24px' }}>💡</div>
             <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 600, color: '#333', marginBottom: '4px' }}>
+              <div style={{ fontWeight: 600, color: 'var(--conn-text)', marginBottom: '4px' }}>
                 Implementation Intention ⟷ Knowledge Gained
               </div>
-              <div style={{ fontSize: '12px', color: '#666' }}>
+              <div style={{ fontSize: '12px', color: 'var(--conn-text-muted)' }}>
                 Strong Connection - Learning drives action on the farm
               </div>
             </div>
@@ -188,7 +189,7 @@ export default function OverviewSection({ surveyData }) {
           </div>
 
           <div style={{
-            background: 'linear-gradient(90deg, #FCE4EC 0%, #F8BBD0 100%)',
+            background: 'var(--conn-pink-bg)',
             borderRadius: '8px',
             padding: '16px 20px',
             display: 'flex',
@@ -198,10 +199,10 @@ export default function OverviewSection({ surveyData }) {
           }}>
             <div style={{ fontSize: '24px' }}>🔧</div>
             <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 600, color: '#333', marginBottom: '4px' }}>
+              <div style={{ fontWeight: 600, color: 'var(--conn-text)', marginBottom: '4px' }}>
                 Technician Interest ⟷ Implementation Intention
               </div>
-              <div style={{ fontSize: '12px', color: '#666' }}>
+              <div style={{ fontSize: '12px', color: 'var(--conn-text-muted)' }}>
                 Moderate Connection - Those seeking help are more likely to implement changes
               </div>
             </div>
@@ -221,15 +222,15 @@ export default function OverviewSection({ surveyData }) {
       </div>
 
       <div className="insights-box" style={{
-        background: 'linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%)',
-        color: '#333',
+        background: 'var(--insight-gradient)',
+        color: 'var(--text-primary)',
         padding: '32px',
         borderRadius: '12px',
         marginTop: '32px',
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-        borderLeft: '6px solid #42A5F5'
+        boxShadow: '0 2px 8px var(--shadow-sm)',
+        borderLeft: '6px solid var(--insight-border)'
       }}>
-        <h3 style={{ color: '#1976D2', marginBottom: '20px' }}>Key Insights</h3>
+        <h3 style={{ color: 'var(--accent-strong)', marginBottom: '20px' }}>Key Insights</h3>
         <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{
@@ -237,39 +238,39 @@ export default function OverviewSection({ surveyData }) {
               left: 0,
               fontSize: '22px'
             }}>📈</span>
-            <strong style={{ color: '#1976D2' }}>Exceptional Growth:</strong> Ticket registrations increased 56% from 251 (2022) to 391 (2025) - total 1,307+ attendees over 4 years
+            <strong style={{ color: 'var(--accent-strong)' }}>Exceptional Growth:</strong> Ticket registrations grew from 251 (2022) to a peak of 391 (2025) - total 1,656 registrations over 5 years
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🌍</span>
-            <strong style={{ color: '#1976D2' }}>International Reach:</strong> Attendees from over 260 communities, 48 states & provinces, and 14 countries – from local South Dakota to Morocco, Greece, India, and Fiji
+            <strong style={{ color: 'var(--accent-strong)' }}>International Reach:</strong> Attendees from over 260 cities, 48 states & provinces, and 16 countries – from local South Dakota to Morocco, Greece, India, Fiji, and Nigeria
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>⭐</span>
-            <strong style={{ color: '#1976D2' }}>Conference Satisfaction:</strong> 91% rated 4-5 stars across all years
+            <strong style={{ color: 'var(--accent-strong)' }}>Conference Satisfaction:</strong> 91% rated 4-5 stars across all years
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🌱</span>
-            <strong style={{ color: '#1976D2' }}>Impact:</strong> 87% likely to change practices/implement new knowledge
+            <strong style={{ color: 'var(--accent-strong)' }}>Impact:</strong> 96% likely to change practices/implement new knowledge
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>👥</span>
-            <strong style={{ color: '#1976D2' }}>Diverse Reach:</strong> From tribal land managers to commercial operations
+            <strong style={{ color: 'var(--accent-strong)' }}>Diverse Reach:</strong> From tribal land managers to commercial operations
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>💡</span>
-            <strong style={{ color: '#1976D2' }}>Topics of Interest:</strong> Nutrient management, health connections, & regenerative ag topics trending up
+            <strong style={{ color: 'var(--accent-strong)' }}>Topics of Interest:</strong> Soil Testing & Monitoring, Economics & Financial, and Soil Biology & Microbiology trending up
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🎓</span>
-            <strong style={{ color: '#1976D2' }}>Beginner Focus:</strong> Attendees who gained more knowledge from the conferences (indicating beginners) likely learned most about tillage and cover crops, suggesting that dedicating more content to other topics may be beneficial
+            <strong style={{ color: 'var(--accent-strong)' }}>Beginner Focus:</strong> Attendees who gained more knowledge from the conferences (indicating beginners) likely learned most about tillage and cover crops, suggesting that dedicating more content to other topics may be beneficial
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🔧</span>
-            <strong style={{ color: '#1976D2' }}>Technician Assistance Interest:</strong> 48% respondents interested in technician program
+            <strong style={{ color: 'var(--accent-strong)' }}>Technician Assistance Interest:</strong> 34% respondents interested in technician program
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🔗</span>
-            <strong style={{ color: '#1976D2' }}>Strong Correlations:</strong> Knowledge gained, conference satisfaction, technician assistance interest, and likelihood to implement changes are all very strongly correlated
+            <strong style={{ color: 'var(--accent-strong)' }}>Strong Correlations:</strong> Knowledge gained, conference satisfaction, technician assistance interest, and likelihood to implement changes are all very strongly correlated
           </li>
         </ul>
       </div>
@@ -281,7 +282,7 @@ export default function OverviewSection({ surveyData }) {
       }}>
         <div style={{
           padding: '20px 80px',
-          background: 'linear-gradient(270deg, #90CAF9, #9FA8DA, #BA68C8, #CE93D8, #F48FB1, #FF80AB, #90CAF9, #9FA8DA)',
+          background: 'var(--header-gradient)',
           backgroundSize: '700% 100%',
           animation: 'gradientShift 20s linear infinite',
           borderRadius: '12px',
@@ -316,13 +317,13 @@ export default function OverviewSection({ surveyData }) {
 
             <span className="metrics-link-group">
               <a
-                href={import.meta.env.BASE_URL + '2022-25 Conference Attendance Metric Tables.pdf'}
+                href={import.meta.env.BASE_URL + '2022-2026/2022-26 Conference Attendance Metric Tables.pdf'}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
                   display: 'inline-block',
                   padding: '10px 24px',
-                  background: 'white',
+                  background: 'var(--surface)',
                   color: '#BA68C8',
                   fontSize: '14px',
                   fontWeight: 600,

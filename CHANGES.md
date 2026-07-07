@@ -1,6 +1,25 @@
 # Dashboard Updates Summary
 
-## Changes Made Based on PDF Analysis
+## 2022–2026 Data Refresh & UI Upgrades (July 2026)
+
+**Data**
+- Repointed the app to the new `public/2022-2026/` dataset (survey `soil_health_survey_enhanced_2026_upgrade.csv` + the four `arcgis_*.csv`), adding the 2026 cohort. Survey total is now **366 responses** (83/101/66/69/47 by year); total registrations **1,656**.
+- Updated all hardcoded hero stats, section "Key Insights", and stale static arrays (e.g. Overview attendance/correlation data) to the 2022–2026 metric tables.
+- Metric-tables download button now points to the new `2022-2026/2022-26 Conference Attendance Metric Tables.pdf`. (The attendee **maps** PDF is still the 2022–25 version — 2026 maps pending.)
+
+**New categories & reach**
+- Added three topic categories to `TOPIC_COLORS`: **Gardening & Urban Ag**, **Beginning & New to Soil Health**, **Wildlife & Habitat** (19 total).
+- Added country mappings for **Nigeria (NG)** and **Georgia (GE)**; international reach is now **16 countries**.
+
+**UI**
+- **Dark mode** — added a light/dark toggle (header), persisted to `localStorage`, defaulting to the OS preference. Introduced a CSS custom-property design-token system (`src/index.css`) and refactored `App.css`, the component CSS, inline styles, tooltips, and Recharts axes/legends to use it.
+- **Font schemes** — added a Tracker / Classic / Browser font toggle. Tracker (default) uses Silkscreen headings + JetBrains Mono body via Google Fonts, matching the SDSHC-tracker project.
+
+**Docs** — rewrote `README.md` and `DEPLOYMENT.md` to describe the current React + Vite app and GitHub Pages pipeline (the prior versions described the deprecated legacy static Chart.js app).
+
+---
+
+## Changes Made Based on PDF Analysis (2022–2025)
 
 ### 1. Fixed Data Quality Issues ✓
 

@@ -2,7 +2,16 @@
   "permissions": {
     "allow": [
       "Bash(npm create:*)",
-      "Bash(npm run dev:*)"
+      "Bash(npm run dev:*)",
+      "Bash(curl -s \"http://localhost:4319/SDSHC-conference-dashboard/\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:4319/SDSHC-conference-dashboard/2022-2026/soil_health_survey_enhanced_2026_upgrade.csv\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:4319/SDSHC-conference-dashboard/2022-2026/2022-26%20Conference%20Attendance%20Metric%20Tables.pdf\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:4319/SDSHC-conference-dashboard/2022-2026/arcgis_state_overall.csv\")",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' 'http://localhost:4321/SDSHC-conference-dashboard/')",
+      "Bash(echo \"app index: $\\(curl -s -o /dev/null -w '%{http_code}' 'http://localhost:4321/SDSHC-conference-dashboard/'\\)\")",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' 'https://a.basemap.cartocdn.com/dark_all/6/12/23.png')",
+      "Bash(echo \"CARTO dark tile: $\\(curl -s -o /dev/null -w '%{http_code}' 'https://a.basemap.cartocdn.com/dark_all/6/12/23.png'\\)\")"
     ],
     "deny": [],
     "ask": []

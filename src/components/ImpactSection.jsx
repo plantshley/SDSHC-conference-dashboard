@@ -75,7 +75,7 @@ export default function ImpactSection({ surveyData }) {
   return (
     <section>
       <h2>Impact Metrics</h2>
-      <p style={{ fontSize: '13px', fontStyle: 'italic', color: '#666', marginTop: '-12px', marginBottom: '20px' }}>
+      <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
         Counts and percentages based on survey response data
       </p>
 
@@ -147,27 +147,27 @@ export default function ImpactSection({ surveyData }) {
       <SatisfactionDriversAnalysis surveyData={surveyData} />
 
       <div className="insights-box" style={{
-        background: 'linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%)',
-        color: '#333',
+        background: 'var(--insight-gradient)',
+        color: 'var(--text-primary)',
         padding: '32px',
         borderRadius: '12px',
         marginTop: '32px',
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-        borderLeft: '6px solid #42A5F5'
+        boxShadow: '0 2px 8px var(--shadow-sm)',
+        borderLeft: '6px solid var(--insight-border)'
       }}>
-        <h3 style={{ color: '#1976D2', marginBottom: '20px' }}>Key Insights</h3>
+        <h3 style={{ color: 'var(--accent-strong)', marginBottom: '20px' }}>Key Insights</h3>
         <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>⭐</span>
-            <strong style={{ color: '#1976D2' }}>Consistently High Impact:</strong> 97% likely to implement changes and 91% satisfaction rating remain steady across all years
+            <strong style={{ color: 'var(--accent-strong)' }}>Consistently High Impact:</strong> 97% likely to implement changes and 91% satisfaction rating remain steady across all years
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>📚</span>
-            <strong style={{ color: '#1976D2' }}>Strong Correlations:</strong> Knowledge gained, satisfaction, and implementation intention are all very strongly correlated (p &lt; 0.001)
+            <strong style={{ color: 'var(--accent-strong)' }}>Strong Correlations:</strong> Knowledge gained, satisfaction, and implementation intention are all very strongly correlated (p &lt; 0.001)
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🎓</span>
-            <strong style={{ color: '#1976D2' }}>Knowledge by Attendee Type:</strong> Land managers/owners are more likely to have a higher knowledge gained rating than technical professionals
+            <strong style={{ color: 'var(--accent-strong)' }}>Knowledge by Attendee Type:</strong> Land managers/owners are more likely to have a higher knowledge gained rating than technical professionals
           </li>
         </ul>
       </div>

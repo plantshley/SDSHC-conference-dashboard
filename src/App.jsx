@@ -10,6 +10,8 @@ import ImpactSection from './components/ImpactSection'
 import TopicsSection from './components/TopicsSection'
 import TechnicianSection from './components/TechnicianSection'
 import GeographySection from './components/GeographySection'
+import ThemeControls from './components/ThemeControls'
+import BackToTop from './components/BackToTop'
 
 function App() {
   const [activeSection, setActiveSection] = useState('overview')
@@ -27,11 +29,11 @@ function App() {
   const loadAllData = async () => {
     try {
       const [survey, stateOverall, stateByEvent, cityOverall, cityByEvent] = await Promise.all([
-        loadCSV(import.meta.env.BASE_URL + 'soil_health_survey_enhanced.csv'),
-        loadCSV(import.meta.env.BASE_URL + 'arcgis_state_overall.csv'),
-        loadCSV(import.meta.env.BASE_URL + 'arcgis_state_by_event.csv'),
-        loadCSV(import.meta.env.BASE_URL + 'arcgis_city_overall.csv'),
-        loadCSV(import.meta.env.BASE_URL + 'arcgis_city_by_event.csv'),
+        loadCSV(import.meta.env.BASE_URL + '2022-2026/soil_health_survey_enhanced_2026_upgrade.csv'),
+        loadCSV(import.meta.env.BASE_URL + '2022-2026/arcgis_state_overall.csv'),
+        loadCSV(import.meta.env.BASE_URL + '2022-2026/arcgis_state_by_event.csv'),
+        loadCSV(import.meta.env.BASE_URL + '2022-2026/arcgis_city_overall.csv'),
+        loadCSV(import.meta.env.BASE_URL + '2022-2026/arcgis_city_by_event.csv'),
       ])
 
       console.log('Survey data loaded:', survey.length, 'rows')
@@ -75,10 +77,13 @@ function App() {
     <div className="dashboard">
       {/* Header */}
       <header className="dashboard-header">
+        <div className="header-actions">
+          <ThemeControls />
+        </div>
         <div className="header-content">
           <img src={import.meta.env.BASE_URL + "sdshc-logo.png"} alt="SDSHC Logo" className="header-logo" />
           <div className="header-text">
-            <h1>Soil Health Conference & Annual Meeting<br />Impact Dashboard (2022-2025)</h1>
+            <h1>Soil Health Conference & Annual Meeting<br />Impact Dashboard (2022-2026)</h1>
             <p className="subtitle">
               <a href="https://www.sdsoilhealthcoalition.org/" target="_blank" rel="noopener noreferrer" className="coalition-link">
                 <span className="conservation-hover-group">
@@ -96,31 +101,31 @@ function App() {
       </header>
 
       {/* Hero Stats */}
-      <section style={{ background: 'white', padding: '20px 0 16px 0', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)' }}>
+      <section style={{ background: 'var(--surface)', padding: '20px 0 16px 0', boxShadow: '0 2px 8px var(--shadow-sm)' }}>
         <div className="dashboard-content">
           <div className="stats-grid">
             <StatsCard
               title="Total Registrations"
-              value="1,307+"
-              subtitle="from years 2022-2025"
+              value="1,656"
+              subtitle="from years 2022-2026"
               icon="🎟️"
             />
             <StatsCard
               title="High Satisfaction"
               value="91%"
-              subtitle="291 of 319 respondents ranked ≥4 out of 5 stars"
+              subtitle="334 of 366 respondents ranked ≥4 out of 5 stars"
               icon="⭐"
             />
             <StatsCard
               title="Knowledge Gain"
               value="85%"
-              subtitle="270 of 319 respondents ranked ≥3 out of 4 stars"
+              subtitle="312 of 366 respondents ranked ≥3 out of 4 stars"
               icon="📚"
             />
             <StatsCard
               title="Likely to Implement"
               value="97%"
-              subtitle="278 of 287 respondents likely or very likely to make changes to operations"
+              subtitle="321 of 332 respondents likely or very likely to make changes to operations"
               icon="🌱"
             />
           </div>
@@ -128,7 +133,7 @@ function App() {
             marginTop: '12px',
             marginBottom: '0',
             fontSize: '12px',
-            color: '#666',
+            color: 'var(--text-secondary)',
             fontStyle: 'italic',
             textAlign: 'center'
           }}>
@@ -139,12 +144,12 @@ function App() {
 
       {/* Navigation Tabs */}
       <nav style={{
-        background: '#f5f7fa',
+        background: 'var(--surface-alt)',
         padding: '20px 0',
         position: 'sticky',
         top: 0,
         zIndex: 1000,
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)'
+        boxShadow: '0 2px 8px var(--shadow-sm)'
       }}>
         <div style={{
           maxWidth: '2000px',
@@ -185,15 +190,18 @@ function App() {
             geoStateOverall={geoStateOverall}
             geoStateByEvent={geoStateByEvent}
             geoCityOverall={geoCityOverall}
+            geoCityByEvent={geoCityByEvent}
           />
         )}
       </div>
 
       {/* Footer */}
       <footer className="dashboard-footer">
-        <p>&copy; 2025 South Dakota Soil Health Coalition | Dashboard built with conference survey & registration data (2022-2025)</p>
+        <p>&copy; 2026 South Dakota Soil Health Coalition | Dashboard built with conference survey & registration data (2022-2026)</p>
         <p>For more information: <a href="https://www.sdsoilhealthcoalition.org">sdsoilhealthcoalition.org</a> | Contact: ashley@sdsoil.org</p>
       </footer>
+
+      <BackToTop />
     </div>
   )
 }

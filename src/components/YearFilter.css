@@ -1,0 +1,69 @@
+.year-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.year-filter-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.year-filter-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.year-filter-btn {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.year-filter-btn-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--accent-soft-bg);
+  color: var(--accent-strong);
+  overflow: hidden;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.year-filter-btn:hover .year-filter-btn-inner {
+  background: var(--accent-soft-hover);
+}
+
+.year-filter-btn.active .year-filter-btn-inner {
+  background: var(--nav-active);
+  color: #fff;
+}
+
+.year-filter-btn-shine {
+  position: absolute;
+  left: -4rem;
+  top: -50%;
+  height: 200%;
+  width: 3rem;
+  background: rgba(255, 255, 255, 0.15);
+  transform: rotate(30deg);
+  transition: left 0.7s;
+}
+
+.year-filter-btn:hover .year-filter-btn-shine {
+  left: calc(100% + 1rem);
+}

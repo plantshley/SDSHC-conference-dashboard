@@ -153,7 +153,7 @@ export default function AttendeeSegmentationMatrix({ surveyData }) {
   return (
     <div className="chart-section" style={{ marginTop: '24px' }}>
       <h3>Attendee Segmentation Matrix</h3>
-      <p style={{ fontSize: '14px', color: '#666', marginBottom: '16px' }}>
+      <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '16px' }}>
         Knowledge Gain vs Implementation Likelihood by attendee type. Bubble size represents number of attendees.
       </p>
       <ResponsiveContainer width="100%" height={500}>
@@ -219,11 +219,11 @@ export default function AttendeeSegmentationMatrix({ surveyData }) {
       </ResponsiveContainer>
 
       <div style={{
-        color: '#333',
+        color: 'var(--text-primary)',
         padding: '0',
         marginTop: '0'
       }}>
-        <h4 style={{ color: '#7B1FA2', marginBottom: '12px', fontSize: '16px' }}>Interpretation</h4>
+        <h4 style={{ color: 'var(--accent-strong)', marginBottom: '12px', fontSize: '16px' }}>Interpretation</h4>
         <p style={{ fontSize: '14px', lineHeight: '1.6', margin: 0 }}>
           This matrix reveals distinct patterns across attendee types. <strong>Land Managers & Owners</strong> cluster in the high knowledge gain area, suggesting they're newer to soil health practices and benefit greatly from conference content. <strong>Agricultural Producers</strong> show the strongest implementation intentions across all knowledge levels, demonstrating high engagement and actionability. <strong>Conservation Professionals</strong> and <strong>Technical Professionals</strong> tend toward lower knowledge gain (already familiar with concepts) but maintain moderate-to-high implementation likelihood, indicating they're translating concepts into their professional work. Larger bubbles represent higher attendance in those segments.
         </p>

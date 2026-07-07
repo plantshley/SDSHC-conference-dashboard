@@ -1,22 +1,26 @@
-// Shared topic color mapping across all visualizations
-// Colors match the International Reach pie chart progression
+// Shared topic color mapping across all visualizations.
+// Ordered by overall topic popularity (most-mentioned first) so the Topic
+// Popularity bar chart reads as a smooth purple -> cyan gradient top to bottom.
 export const TOPIC_COLORS = {
-  'Other Topics': '#87CEEB',               // Sky blue
-  'Livestock Integration & Grazing': '#6A5ACD',  // Slate blue
-  'Cover Crops': '#9370DB',                // Medium purple
-  'Soil Biology & Microbiology': '#BA55D3', // Medium orchid
-  'Economics & Financial': '#DA70D6',      // Orchid
-  'Regenerative & Organic Ag': '#EE82EE',  // Violet
-  'Nutrient Management': '#FF69B4',        // Hot pink
-  'No-Till & Reduced Tillage': '#FF1493',  // Deep pink
-  'Soil Challenges': '#FF6347',            // Tomato red
-  'Diverse Cropping Systems': '#FA8072',   // Salmon/coral
-  'Compost & Amendments': '#FFB347',       // Orange
-  'Health Connections': '#F0E68C',         // Khaki yellow
-  'Producer Case Studies & Stories': '#BCD35F', // Lime green (more distinct from yellow)
-  'Water Management': '#B8E986',           // Light lime green
-  'Soil Testing & Monitoring': '#A8F0A8',  // Pale green
-  'Carbon & Climate': '#AFEEEE'            // Pale turquoise
+  'Livestock Integration & Grazing': '#8B5CF6',  // Purple
+  'Cover Crops': '#9A5AE0',                       // Purple-violet
+  'Soil Biology & Microbiology': '#A857CF',       // Violet
+  'Economics & Financial': '#B857C0',             // Orchid
+  'Other Topics': '#C656B0',                      // Magenta
+  'Nutrient Management': '#D65AA0',               // Magenta-pink
+  'Regenerative & Organic Ag': '#E15D8E',         // Pink
+  'Soil Challenges': '#EC627A',                   // Rose
+  'Gardening & Urban Ag': '#F26E6C',              // Coral
+  'No-Till & Reduced Tillage': '#F47C5E',         // Salmon
+  'Soil Testing & Monitoring': '#F08E4C',         // Orange
+  'Health Connections': '#E7A448',                // Amber
+  'Diverse Cropping Systems': '#D6B84E',          // Gold
+  'Compost & Amendments': '#BFC656',              // Yellow-green
+  'Producer Case Studies & Stories': '#A2CD62',   // Lime
+  'Water Management': '#83CD76',                  // Green
+  'Carbon & Climate': '#64C892',                  // Emerald
+  'Beginning & New to Soil Health': '#52BEAA',    // Teal
+  'Wildlife & Habitat': '#4FB0BE'                 // Cyan
 }
 
 // Fallback colors matching International Reach pie chart exactly
@@ -35,7 +39,9 @@ export const FALLBACK_COLORS = [
   '#F0E68C',  // Khaki
   '#9ACD32',  // Yellow green
   '#90EE90',  // Light green
-  '#00FA9A'   // Medium spring green
+  '#00FA9A',  // Medium spring green
+  '#66CDAA',  // Medium aquamarine
+  '#5F9EA0'   // Cadet blue
 ]
 
 // Helper function to darken a hex color

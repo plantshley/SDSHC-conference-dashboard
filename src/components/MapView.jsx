@@ -1,5 +1,6 @@
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
+import { useTheme } from '../theme/ThemeProvider'
 
 // Fix for default marker icons in React-Leaflet
 import L from 'leaflet'
@@ -75,9 +76,20 @@ const cityCoordinates = {
 }
 
 const MapView = ({ geoCityOverall }) => {
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
+
   // Center of South Dakota - adjusted to show entire state
   const center = [44.5, -100.0]
   const zoom = 6
+
+  // Swap to a dark basemap in dark mode (Esri Dark Gray Canvas — reliable, no key/subdomain)
+  const tileUrl = isDark
+    ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
+    : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+  const tileAttribution = isDark
+    ? 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
+    : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 
   // Process city data - ONLY South Dakota cities
   const cityData = geoCityOverall
@@ -101,13 +113,14 @@ const MapView = ({ geoCityOverall }) => {
   return (
     <div className="map-wrapper">
       <MapContainer
+        key={isDark ? 'dark' : 'light'}
         center={center}
         zoom={zoom}
         style={{ height: '340px', width: '100%', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)' }}
       >
         <TileLayer
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url={tileUrl}
+          attribution={tileAttribution}
         />
         {cityData.map((location, idx) => (
           <CircleMarker

@@ -1,0 +1,66 @@
+.theme-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Font scheme segmented control */
+.font-toggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 1px;
+}
+
+.font-toggle-btn {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.font-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.font-toggle-btn.active {
+  background: #fff;
+  color: #1976d2;
+}
+
+/* Dark/light toggle — pill matched to the font picker height */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+@media (max-width: 768px) {
+  .font-toggle-btn {
+    padding: 4px 7px;
+  }
+}

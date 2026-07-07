@@ -1,12 +1,24 @@
+import { useState } from 'react'
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts'
 import TopicInterestHeatmap from './TopicInterestHeatmap'
 import TopicEvolutionNetwork from './TopicEvolutionNetwork'
+import YearFilter from './YearFilter'
 import { getTopicColor, darkenColor } from '../constants/topicColors'
 
 export default function TopicsSection({ surveyData }) {
+  const [selectedYear, setSelectedYear] = useState('all')
+
+  const availableYears = [...new Set(surveyData
+    .map(row => String(row.year))
+    .filter(y => /^\d{4}$/.test(y)))].sort()
+
+  const filteredData = selectedYear === 'all'
+    ? surveyData
+    : surveyData.filter(row => String(row.year) === selectedYear)
+
   // Count topic interests from Interest_Categories (semicolon-separated)
   const topicCounts = {}
-  surveyData.forEach(row => {
+  filteredData.forEach(row => {
     if (row.Interest_Categories) {
       const topics = row.Interest_Categories.split(';').map(t => t.trim())
       topics.forEach(topic => {
@@ -17,7 +29,7 @@ export default function TopicsSection({ surveyData }) {
     }
   })
 
-  const totalResponses = surveyData.length
+  const totalResponses = filteredData.length
 
   const topicPopularityData = Object.entries(topicCounts)
     .map(([topic, count]) => ({
@@ -39,7 +51,7 @@ export default function TopicsSection({ surveyData }) {
           <p style={{ color: darkColor, fontWeight: 500 }}>{data.count} mentions ({data.percentage}%)</p>
           {data.topic === 'Other Topics' && (
             <p style={{ color: darkColor, fontSize: '11px', marginTop: '4px', fontStyle: 'italic', fontWeight: 400 }}>
-              Includes gardening/urban ag, beginning farming/getting started, specialty crops & methods, etc.
+              Miscellaneous topics that don't fit the other categories
             </p>
           )}
         </div>
@@ -51,9 +63,11 @@ export default function TopicsSection({ surveyData }) {
   return (
     <section>
       <h2>Topic Trends & Interest</h2>
-      <p style={{ fontSize: '13px', fontStyle: 'italic', color: '#666', marginTop: '-12px', marginBottom: '20px' }}>
+      <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
         Counts and percentages based on survey response data
       </p>
+
+      <YearFilter years={availableYears} selected={selectedYear} onChange={setSelectedYear} />
 
       <div className="chart-section">
         <h3>Topic Popularity</h3>
@@ -81,32 +95,32 @@ export default function TopicsSection({ surveyData }) {
         </ResponsiveContainer>
       </div>
 
-      <TopicInterestHeatmap surveyData={surveyData} />
+      <TopicInterestHeatmap surveyData={filteredData} />
 
-      <TopicEvolutionNetwork surveyData={surveyData} />
+      <TopicEvolutionNetwork surveyData={filteredData} />
 
       <div className="insights-box" style={{
-        background: 'linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%)',
-        color: '#333',
+        background: 'var(--insight-gradient)',
+        color: 'var(--text-primary)',
         padding: '32px',
         borderRadius: '12px',
         marginTop: '32px',
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-        borderLeft: '6px solid #42A5F5'
+        boxShadow: '0 2px 8px var(--shadow-sm)',
+        borderLeft: '6px solid var(--insight-border)'
       }}>
-        <h3 style={{ color: '#1976D2', marginBottom: '20px' }}>Key Insights</h3>
+        <h3 style={{ color: 'var(--accent-strong)', marginBottom: '20px' }}>Key Insights</h3>
         <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🔄</span>
-            <strong style={{ color: '#1976D2' }}>Shifting Priorities:</strong> Livestock integration & cover crops dominated 2022-23, but interest now distributed more evenly across topics
+            <strong style={{ color: 'var(--accent-strong)' }}>Shifting Priorities:</strong> Livestock integration & cover crops dominated 2022-24, but are now being challenged by soil biology and financial topics in recent years
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>📈</span>
-            <strong style={{ color: '#1976D2' }}>Trending Up:</strong> Regenerative ag, nutrient management, and health connections showing significant growth over 4 years
+            <strong style={{ color: 'var(--accent-strong)' }}>Trending Up:</strong> Soil testing & monitoring, economics & financial, and soil biology & microbiology showing significant growth in 2026
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>👔</span>
-            <strong style={{ color: '#1976D2' }}>Audience Preferences:</strong> Professionals seek economics & financial topics, while producers/educators focus on field practices like cover crops
+            <strong style={{ color: 'var(--accent-strong)' }}>Audience Preferences:</strong> Professionals seek economics & financial topics, while producers/educators focus on field practices like cover crops
           </li>
         </ul>
       </div>

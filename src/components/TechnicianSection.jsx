@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import TechnicianProgramPotential from './TechnicianProgramPotential'
+import YearFilter from './YearFilter'
 
 const COLORS = ['#90CAF9', '#BA68C8', '#F48FB1']
 
@@ -17,11 +19,21 @@ const ATTENDEE_TYPE_COLORS = {
 }
 
 export default function TechnicianSection({ surveyData }) {
+  const [selectedYear, setSelectedYear] = useState('all')
+
+  const availableYears = [...new Set(surveyData
+    .map(row => String(row.year))
+    .filter(y => /^\d{4}$/.test(y)))].sort()
+
+  const filteredData = selectedYear === 'all'
+    ? surveyData
+    : surveyData.filter(row => String(row.year) === selectedYear)
+
   // Technician interest levels - Score 1=Low, 2=Medium, 3=High
   // Only count applicable respondents (those who answered the question)
   const technicianCounts = { 'High': 0, 'Medium': 0, 'Low': 0 }
   let applicableRespondents = 0
-  surveyData.forEach(row => {
+  filteredData.forEach(row => {
     if (row.Technician_Interest_Score) {
       applicableRespondents++
       const score = row.Technician_Interest_Score
@@ -39,7 +51,7 @@ export default function TechnicianSection({ surveyData }) {
 
   // Technician interest by attendee type
   const techByTypeData = {}
-  surveyData.forEach(row => {
+  filteredData.forEach(row => {
     if (row.Attendee_Type_Category && row.Technician_Interest_Score) {
       if (!techByTypeData[row.Attendee_Type_Category]) {
         techByTypeData[row.Attendee_Type_Category] = { High: 0, Medium: 0, Low: 0 }
@@ -121,16 +133,18 @@ export default function TechnicianSection({ surveyData }) {
   return (
     <section>
       <h2>Soil Health Technician Program Interest</h2>
-      <p style={{ fontSize: '13px', fontStyle: 'italic', color: '#666', marginTop: '-12px', marginBottom: '20px' }}>
+      <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
         Counts and percentages based on survey response data
       </p>
+
+      <YearFilter years={availableYears} selected={selectedYear} onChange={setSelectedYear} />
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px', marginBottom: '24px' }}>
         {/* Technician Interest Distribution */}
         <div className="chart-section">
           <h3>Overall Interest Level</h3>
-          <p style={{ fontSize: '13px', color: '#666', marginBottom: '8px' }}>
-            Percentages of applicable respondents (202 out of 319 total survey responses)
+          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '8px' }}>
+            Percentages of applicable respondents ({applicableRespondents} out of {filteredData.length} total survey responses)
           </p>
           <ResponsiveContainer width="100%" height={400}>
             <PieChart>
@@ -178,7 +192,7 @@ export default function TechnicianSection({ surveyData }) {
         {/* Technician Interest by Type */}
         <div className="chart-section">
           <h3>Interest by Attendee Type</h3>
-          <p style={{ fontSize: '13px', color: '#666', marginBottom: '8px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '8px' }}>
             Colors represent attendee types, with lighter shades indicating lower interest levels.
           </p>
           <ResponsiveContainer width="100%" height={450}>
@@ -232,26 +246,30 @@ export default function TechnicianSection({ surveyData }) {
         </div>
       </div>
 
-      <TechnicianProgramPotential surveyData={surveyData} />
+      <TechnicianProgramPotential surveyData={filteredData} />
 
       <div className="insights-box" style={{
-        background: 'linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%)',
-        color: '#333',
+        background: 'var(--insight-gradient)',
+        color: 'var(--text-primary)',
         padding: '32px',
         borderRadius: '12px',
         marginTop: '32px',
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-        borderLeft: '6px solid #42A5F5'
+        boxShadow: '0 2px 8px var(--shadow-sm)',
+        borderLeft: '6px solid var(--insight-border)'
       }}>
-        <h3 style={{ color: '#1976D2', marginBottom: '20px' }}>Key Insights</h3>
+        <h3 style={{ color: 'var(--accent-strong)', marginBottom: '20px' }}>Key Insights</h3>
         <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🌾</span>
-            <strong style={{ color: '#1976D2' }}>Strong Interest:</strong> Land managers/owners and producers are more likely to express interest in technician assistance than professionals, educators, or students
+            <strong style={{ color: 'var(--accent-strong)' }}>Strong Interest:</strong> Land managers/owners and producers are more likely to express interest in technician assistance than professionals, educators, or students
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>✅</span>
-            <strong style={{ color: '#1976D2' }}>Implementation Readiness:</strong> Among interested attendees, majority indicate likelihood to implement changes based on content learned at the conference, suggesting strong program potential
+            <strong style={{ color: 'var(--accent-strong)' }}>Implementation Readiness:</strong> Among interested attendees, majority indicate likelihood to implement changes based on content learned at the conference, suggesting strong program potential
+          </li>
+          <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
+            <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>📉</span>
+            <strong style={{ color: 'var(--accent-strong)' }}>Declining Interest:</strong> Overall interest has fallen from 46.9% (2022) to roughly 26% in 2025 and 2026, averaging 34% (77 of 228) across all years
           </li>
         </ul>
       </div>

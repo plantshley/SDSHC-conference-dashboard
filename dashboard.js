@@ -211,7 +211,7 @@ function createAttendanceChart() {
             plugins: {
                 title: {
                     display: true,
-                    text: 'Note: Ticket registrations may not include walk-ins, students, or youth attendees',
+                    text: 'Note: Ticket registrations may not include walk-ins, students, or youth attendees.',
                     font: { size: 11, style: 'italic' }
                 },
                 datalabels: {
