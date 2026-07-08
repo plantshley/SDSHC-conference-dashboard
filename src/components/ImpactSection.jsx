@@ -14,7 +14,7 @@ export default function ImpactSection({ surveyData }) {
 
   const implementationTotal = Object.values(implementationCounts).reduce((a, b) => a + b, 0)
   const implementationData = Object.entries(implementationCounts).map(([score, count]) => ({
-    score: `${score} - ${{ 1: 'Unlikely', 2: 'Maybe', 3: 'Likely', 4: 'Very Likely' }[score]}`,
+    score: { 1: 'Unlikely', 2: 'Maybe', 3: 'Likely', 4: 'Very Likely' }[score],
     count,
     percentage: ((count / implementationTotal) * 100).toFixed(1)
   }))
@@ -44,7 +44,7 @@ export default function ImpactSection({ surveyData }) {
 
   const knowledgeTotal = Object.values(knowledgeCounts).reduce((a, b) => a + b, 0)
   const knowledgeData = Object.entries(knowledgeCounts).map(([score, count]) => ({
-    score: `${score} - ${{ 1: 'Little', 2: 'Some', 3: 'Good', 4: 'Excellent' }[score]}`,
+    score: { 1: 'Little', 2: 'Some', 3: 'Good', 4: 'Excellent' }[score],
     count,
     percentage: ((count / knowledgeTotal) * 100).toFixed(1)
   }))
@@ -76,13 +76,13 @@ export default function ImpactSection({ surveyData }) {
     <section>
       <h2>Impact Metrics</h2>
       <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
-        Counts and percentages based on survey response data
+        Counts and percentages based on survey response data.
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', marginBottom: '24px' }}>
         {/* Implementation Likelihood */}
         <div className="chart-section">
-          <h3>Implementation Likelihood (total)</h3>
+          <h3 style={{ textAlign: 'center' }}>Implementation Likelihood</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={implementationData} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -103,7 +103,7 @@ export default function ImpactSection({ surveyData }) {
 
         {/* Satisfaction Distribution */}
         <div className="chart-section">
-          <h3>Satisfaction Rating (total)</h3>
+          <h3 style={{ textAlign: 'center' }}>Satisfaction Rating</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={satisfactionData} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -124,7 +124,7 @@ export default function ImpactSection({ surveyData }) {
 
         {/* Knowledge Gain Distribution */}
         <div className="chart-section">
-          <h3>Knowledge Gain (total)</h3>
+          <h3 style={{ textAlign: 'center' }}>Knowledge Gain</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={knowledgeData} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -159,15 +159,15 @@ export default function ImpactSection({ surveyData }) {
         <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>⭐</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Consistently High Impact:</strong> 97% likely to implement changes and 91% satisfaction rating remain steady across all years
+            <strong style={{ color: 'var(--accent-strong)' }}>Consistently High Impact:</strong> 97% likely to implement changes and 91% satisfaction rating remain steady across all years. 
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>📚</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Strong Correlations:</strong> Knowledge gained, satisfaction, and implementation intention are all very strongly correlated (p &lt; 0.001)
+            <strong style={{ color: 'var(--accent-strong)' }}>Strong Correlations:</strong> Knowledge gained, satisfaction, and implementation intention are all very strongly inter-correlated.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🎓</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Knowledge by Attendee Type:</strong> Land managers/owners are more likely to have a higher knowledge gained rating than technical professionals
+            <strong style={{ color: 'var(--accent-strong)' }}>Knowledge by Attendee Type:</strong> Land Managers & Owners and Other Professionals are more likely to have a higher knowledge gained rating than Technical Professionals and Ag Producers.
           </li>
         </ul>
       </div>

@@ -210,7 +210,7 @@ export default function GeographySection({ geoStateOverall, geoStateByEvent, geo
     <section>
       <h2>Geographic Reach</h2>
       <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
-        Counts and percentages based on ticket registration data
+        Counts and percentages based on ticket registration data.
       </p>
 
       <YearFilter years={availableYears} selected={selectedYear} onChange={setSelectedYear} />
@@ -351,15 +351,15 @@ export default function GeographySection({ geoStateOverall, geoStateByEvent, geo
         <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🏘️</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Exceptional Reach:</strong> Attendees from over 260 cities, 48 states & provinces, and 16 countries - from local South Dakota to Morocco, Greece, India, Fiji, and Nigeria
+            <strong style={{ color: 'var(--accent-strong)' }}>Exceptional Reach:</strong> Attendees from over 260 cities, 48 states & provinces, and 16 countries - from local South Dakota to Morocco, Greece, India, Fiji, and Nigeria.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🗺️</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Regional Leader:</strong> South Dakota dominates with 63% of attendees, followed by Minnesota, Missouri, and Nebraska
+            <strong style={{ color: 'var(--accent-strong)' }}>Regional Leader:</strong> South Dakota dominates with 63% of attendees, followed by Minnesota, Missouri, and Nebraska.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>📈</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Stable Attendance:</strong> Attendance grew from 251 (2022) to a peak of 391 (2025) then 353 (2026), though survey response rate is declining
+            <strong style={{ color: 'var(--accent-strong)' }}>Stable Attendance:</strong> Attendance grew from 251 (2022) to a peak of 391 (2025) then 353 (2026), though survey response rate is declining.
           </li>
         </ul>
       </div>
@@ -406,7 +406,7 @@ export default function GeographySection({ geoStateOverall, geoStateByEvent, geo
 
             <span className="metrics-link-group">
               <a
-                href={import.meta.env.BASE_URL + '2022-25 Soil Health Conference Attendee Maps.pdf'}
+                href={import.meta.env.BASE_URL + '2022-2026/2022-26 Soil Health Conference Attendee Maps.pdf'}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import TechnicianProgramPotential from './TechnicianProgramPotential'
 import YearFilter from './YearFilter'
+import GreyLegend from './GreyLegend'
 
 const COLORS = ['#90CAF9', '#BA68C8', '#F48FB1']
 
@@ -134,7 +135,7 @@ export default function TechnicianSection({ surveyData }) {
     <section>
       <h2>Soil Health Technician Program Interest</h2>
       <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
-        Counts and percentages based on survey response data
+        Counts and percentages based on survey response data.
       </p>
 
       <YearFilter years={availableYears} selected={selectedYear} onChange={setSelectedYear} />
@@ -144,7 +145,7 @@ export default function TechnicianSection({ surveyData }) {
         <div className="chart-section">
           <h3>Overall Interest Level</h3>
           <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '8px' }}>
-            Percentages of applicable respondents ({applicableRespondents} out of {filteredData.length} total survey responses)
+            Percentages of applicable respondents ({applicableRespondents} out of {filteredData.length} total survey responses).
           </p>
           <ResponsiveContainer width="100%" height={400}>
             <PieChart>
@@ -212,7 +213,15 @@ export default function TechnicianSection({ surveyData }) {
                 width={50}
               />
               <Tooltip content={<CustomTooltip />} />
-              <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: '13px', fontWeight: 600 }} />
+              <Legend
+                verticalAlign="top"
+                height={36}
+                content={<GreyLegend items={[
+                  { label: 'High Interest', color: '#595959' },
+                  { label: 'Medium Interest', color: '#8c8c8c' },
+                  { label: 'Low Interest', color: '#bfbfbf' }
+                ]} />}
+              />
               <Bar dataKey="High" stackId="a" name="High Interest" fill="#6A5ACD">
                 {techByTypeChartData.map((entry, index) => {
                   const baseColor = ATTENDEE_TYPE_COLORS[entry.fullType] || ATTENDEE_TYPE_COLORS['Other']
@@ -261,15 +270,15 @@ export default function TechnicianSection({ surveyData }) {
         <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🌾</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Strong Interest:</strong> Land managers/owners and producers are more likely to express interest in technician assistance than professionals, educators, or students
+            <strong style={{ color: 'var(--accent-strong)' }}>Strong Interest:</strong> Land managers/owners and producers are more likely to express interest in technician assistance than professionals, educators, or students.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>✅</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Implementation Readiness:</strong> Among interested attendees, majority indicate likelihood to implement changes based on content learned at the conference, suggesting strong program potential
+            <strong style={{ color: 'var(--accent-strong)' }}>Implementation Readiness:</strong> Among interested attendees, majority indicate likelihood to implement changes based on content learned at the conference, suggesting strong program potential.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>📉</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Declining Interest:</strong> Overall interest has fallen from 46.9% (2022) to roughly 26% in 2025 and 2026, averaging 34% (77 of 228) across all years
+            <strong style={{ color: 'var(--accent-strong)' }}>Declining Interest:</strong> Overall interest has fallen from 46.9% (2022) to roughly 26% in 2025 and 2026, averaging 34% (77 of 228) across all years.
           </li>
         </ul>
       </div>

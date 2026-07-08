@@ -12,15 +12,15 @@ export const TOPIC_COLORS = {
   'Soil Challenges': '#EC627A',                   // Rose
   'Gardening & Urban Ag': '#F26E6C',              // Coral
   'No-Till & Reduced Tillage': '#F47C5E',         // Salmon
-  'Soil Testing & Monitoring': '#F08E4C',         // Orange
+  'Soil Testing & Monitoring': '#BFC656',         // Yellow-green
   'Health Connections': '#E7A448',                // Amber
   'Diverse Cropping Systems': '#D6B84E',          // Gold
-  'Compost & Amendments': '#BFC656',              // Yellow-green
+  'Compost & Amendments':   '#F08E4C',            // Orange
   'Producer Case Studies & Stories': '#A2CD62',   // Lime
   'Water Management': '#83CD76',                  // Green
   'Carbon & Climate': '#64C892',                  // Emerald
-  'Beginning & New to Soil Health': '#52BEAA',    // Teal
-  'Wildlife & Habitat': '#4FB0BE'                 // Cyan
+  'Beginning & New to Soil Health': '#4FB0BE',    // Cyan
+  'Wildlife & Habitat':  '#52BEAA'                // Teal
 }
 
 // Fallback colors matching International Reach pie chart exactly

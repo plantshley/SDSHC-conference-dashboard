@@ -238,39 +238,35 @@ export default function OverviewSection({ surveyData }) {
               left: 0,
               fontSize: '22px'
             }}>📈</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Exceptional Growth:</strong> Ticket registrations grew from 251 (2022) to a peak of 391 (2025) - total 1,656 registrations over 5 years
+            <strong style={{ color: 'var(--accent-strong)' }}>Exceptional Growth:</strong> Ticket registrations grew from 251 (2022) to a peak of 391 (2025) - total 1,656 registrations over 5 years.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🌍</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>International Reach:</strong> Attendees from over 260 cities, 48 states & provinces, and 16 countries – from local South Dakota to Morocco, Greece, India, Fiji, and Nigeria
+            <strong style={{ color: 'var(--accent-strong)' }}>International Reach:</strong> Attendees from over 260 cities, 48 states & provinces, and 16 countries – from local South Dakota to Morocco, Greece, India, Fiji, and Nigeria.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>⭐</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Conference Satisfaction:</strong> 91% rated 4-5 stars across all years
+            <strong style={{ color: 'var(--accent-strong)' }}>Conference Satisfaction:</strong> 91% rated 4-5 stars across all years.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🌱</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Impact:</strong> 96% likely to change practices/implement new knowledge
+            <strong style={{ color: 'var(--accent-strong)' }}>Impact:</strong> 96% likely to change practices/implement new knowledge.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>👥</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Diverse Reach:</strong> From tribal land managers to commercial operations
+            <strong style={{ color: 'var(--accent-strong)' }}>Diverse Reach:</strong> From tribal land managers to commercial operations.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>💡</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Topics of Interest:</strong> Soil Testing & Monitoring, Economics & Financial, and Soil Biology & Microbiology trending up
-          </li>
-          <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
-            <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🎓</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Beginner Focus:</strong> Attendees who gained more knowledge from the conferences (indicating beginners) likely learned most about tillage and cover crops, suggesting that dedicating more content to other topics may be beneficial
+            <strong style={{ color: 'var(--accent-strong)' }}>Topics of Interest:</strong> Soil Testing & Monitoring, Economics & Financial, and Soil Biology & Microbiology trending up.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🔧</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Technician Assistance Interest:</strong> 34% respondents interested in technician program
+            <strong style={{ color: 'var(--accent-strong)' }}>Technician Assistance Interest:</strong> 34% respondents interested in technician program.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🔗</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Strong Correlations:</strong> Knowledge gained, conference satisfaction, technician assistance interest, and likelihood to implement changes are all very strongly correlated
+            <strong style={{ color: 'var(--accent-strong)' }}>Strong Correlations:</strong> Knowledge gained, conference satisfaction, technician assistance interest, and likelihood to implement changes are all very strongly correlated.
           </li>
         </ul>
       </div>

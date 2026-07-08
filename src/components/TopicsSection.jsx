@@ -73,7 +73,7 @@ export default function TopicsSection({ surveyData }) {
         />
       </h2>
       <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
-        Counts and percentages based on survey response data
+        Counts and percentages based on survey response data.
       </p>
 
       <YearFilter years={availableYears} selected={selectedYear} onChange={setSelectedYear} />
@@ -121,15 +121,19 @@ export default function TopicsSection({ surveyData }) {
         <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🔄</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Shifting Priorities:</strong> Livestock integration & cover crops dominated 2022-24, but are now being challenged by soil biology and financial topics in recent years
+            <strong style={{ color: 'var(--accent-strong)' }}>Shifting Priorities:</strong> Livestock Integration & Grazing and Cover Crops largely dominated interest from 2022-24, but are now being challenged by Soil Biology & Microbiology and Economics & Financial topics in recent years.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>📈</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Trending Up:</strong> Soil testing & monitoring, economics & financial, and soil biology & microbiology showing significant growth in 2026
+            <strong style={{ color: 'var(--accent-strong)' }}>Trending Up:</strong> Interest in Soil Testing & Monitoring jumped 2- to 10-fold in 2026, with Economics & Financial and Soil Biology & Microbiology also climbing notably.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
-            <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>👔</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Audience Preferences:</strong> Professionals seek economics & financial topics, while producers/educators focus on field practices like cover crops
+            <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🧩</span>
+            <strong style={{ color: 'var(--accent-strong)' }}>Broadening Scope:</strong> Interest in "Other Topics" has declined in recent years, a sign the conference is covering more of the specialized subjects attendees care about.
+          </li>
+          <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
+            <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>👥</span>
+            <strong style={{ color: 'var(--accent-strong)' }}>Audience-Specific Interests:</strong> Nearly all attendee types share strong interest in Livestock Integration & Grazing and Soil Biology & Microbiology, while Nutrient Management interest is driven mainly by Agricultural Producers and Gardening & Urban Ag by Conservation Professionals.
           </li>
         </ul>
       </div>

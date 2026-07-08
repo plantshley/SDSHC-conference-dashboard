@@ -1,4 +1,5 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts'
+import GreyLegend from './GreyLegend'
 
 // Attendee type colors from Demographics page
 const ATTENDEE_TYPE_COLORS = {
@@ -153,16 +154,11 @@ export default function TechnicianProgramPotential({ surveyData }) {
 
   return (
     <div style={{ marginTop: '24px' }}>
-      <h3 style={{ marginBottom: '16px' }}>Technician Program Potential Flow Analysis</h3>
-      <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '24px' }}>
-        Flow analysis showing which attendee types are interested in technician assistance and their likelihood to implement changes.
-      </p>
-
       {/* Detailed Flow - Type to Likelihood (for interested respondents) */}
       <div className="chart-section">
-        <h4 style={{ fontSize: '16px', marginBottom: '12px' }}>Detailed Flow: Interested Attendees by Type & Implementation Likelihood</h4>
+        <h4 style={{ fontSize: '16px', marginBottom: '12px' }}>Technician Program Potential Flow Analysis: Interested Attendees by Type & Implementation Likelihood</h4>
         <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '12px' }}>
-          Colors represent attendee types, with lighter shades indicating lower implementation likelihood.
+          Flow analysis showing which attendee types are interested in technician assistance and their likelihood to implement changes. Colors represent attendee types, with lighter shades indicating lower implementation likelihood.
         </p>
         <ResponsiveContainer width="100%" height={450}>
           <BarChart data={detailedFlowData} margin={{ top: 5, right: 30, left: 20, bottom: 40 }} layout="vertical">
@@ -182,7 +178,12 @@ export default function TechnicianProgramPotential({ surveyData }) {
             <Legend
               verticalAlign="top"
               height={50}
-              wrapperStyle={{ fontSize: '13px', fontWeight: 600 }}
+              content={<GreyLegend items={[
+                { label: 'Very Likely', color: '#595959' },
+                { label: 'Likely', color: '#8c8c8c' },
+                { label: 'Maybe', color: '#bfbfbf' },
+                { label: 'Unlikely', color: '#e0e0e0' }
+              ]} />}
             />
             <Bar dataKey="veryLikely" stackId="a" name="Very Likely" fill="#6A5ACD">
               {detailedFlowData.map((entry, index) => (

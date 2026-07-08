@@ -246,7 +246,7 @@ export default function DemographicsSection({ surveyData }) {
         />
       </h2>
       <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
-        Counts and percentages based on survey response data
+        Counts and percentages based on survey response data.
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(500px, 1fr))', gap: '24px', marginBottom: '24px' }}>
@@ -366,15 +366,15 @@ export default function DemographicsSection({ surveyData }) {
         <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>👥</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Diverse Reach:</strong> Agricultural Producers (44.8%) and Conservation Professionals (29.5%) dominate, but diverse audience includes tribal land managers, biologists, students, and commercial operations
+            <strong style={{ color: 'var(--accent-strong)' }}>Diverse Reach:</strong> Agricultural Producers (44.8%) and Conservation Professionals (29.5%) dominate, but diverse audience includes tribal land managers, biologists, students, and commercial operations.
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>🔄</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>2026 Audience Shift:</strong> Land Managers & Owners jumped to 17.0% in 2026 (up from 7.3% in 2025), while Students & Educators dropped to 4.3% (down from 17.4% in 2025)
+            <strong style={{ color: 'var(--accent-strong)' }}>2026 Audience Shift:</strong> Land Managers & Owners jumped to 17.0% in 2026 (up from 7.3% in 2025), while Students & Educators dropped to 4.3% (down from 17.4% in 2025).
           </li>
           <li style={{ marginBottom: '16px', paddingLeft: '32px', position: 'relative' }}>
             <span style={{ position: 'absolute', left: 0, fontSize: '22px' }}>📊</span>
-            <strong style={{ color: 'var(--accent-strong)' }}>Knowledge Correlation:</strong> Attendee type strongly correlates with knowledge gained - land managers/owners gain more knowledge than technical professionals
+            <strong style={{ color: 'var(--accent-strong)' }}>Knowledge Correlation:</strong> Attendee type moderately correlates with knowledge gained - Land Managers & Owners gain more knowledge than Technical Professionals & Ag Producers.
           </li>
         </ul>
       </div>

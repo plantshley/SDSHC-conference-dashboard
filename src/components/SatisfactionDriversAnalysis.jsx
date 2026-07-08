@@ -212,8 +212,6 @@ export default function SatisfactionDriversAnalysis({ surveyData }) {
 
   return (
     <div style={{ marginTop: '24px' }}>
-      <h3 style={{ marginBottom: '16px' }}>Satisfaction Drivers Analysis</h3>
-
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px', marginBottom: '24px' }}>
         {/* Satisfaction vs Knowledge Scatter */}
         <div className="chart-section">
