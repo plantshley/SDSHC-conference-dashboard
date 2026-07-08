@@ -11,7 +11,10 @@
       "Bash(curl -s -o /dev/null -w '%{http_code}' 'http://localhost:4321/SDSHC-conference-dashboard/')",
       "Bash(echo \"app index: $\\(curl -s -o /dev/null -w '%{http_code}' 'http://localhost:4321/SDSHC-conference-dashboard/'\\)\")",
       "Bash(curl -s -o /dev/null -w '%{http_code}' 'https://a.basemap.cartocdn.com/dark_all/6/12/23.png')",
-      "Bash(echo \"CARTO dark tile: $\\(curl -s -o /dev/null -w '%{http_code}' 'https://a.basemap.cartocdn.com/dark_all/6/12/23.png'\\)\")"
+      "Bash(echo \"CARTO dark tile: $\\(curl -s -o /dev/null -w '%{http_code}' 'https://a.basemap.cartocdn.com/dark_all/6/12/23.png'\\)\")",
+      "Bash(curl -s -o /dev/null -w \"webmap: %{http_code}\\\\n\" \"https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2/webmaps/open/navigation-dark\")",
+      "Bash(curl -s -o /dev/null -w \"style: %{http_code}\\\\n\" \"https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2/styles/open/navigation-dark\")",
+      "Bash(curl -s \"https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2/styles/open/navigation-dark\")"
     ],
     "deny": [],
     "ask": []

@@ -1,5 +1,7 @@
 import { PieChart, Pie, Cell, BarChart, Bar, LineChart, Line, ComposedChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import AttendeeSegmentationMatrix from './AttendeeSegmentationMatrix'
+import InfoPopover from './InfoPopover'
+import { ATTENDEE_TYPE_DEFINITIONS } from '../constants/definitions'
 
 const COLOR_PALETTE = ['#87CEEB', '#6A5ACD', '#9370DB', '#BA55D3', '#DA70D6', '#EE82EE', '#FF69B4', '#FF1493', '#FF6347', '#FA8072', '#FFB347', '#F0E68C', '#9ACD32', '#90EE90', '#00FA9A']
 
@@ -235,7 +237,14 @@ export default function DemographicsSection({ surveyData }) {
 
   return (
     <section>
-      <h2>Attendee Demographics & Reach</h2>
+      <h2>
+        Attendee Demographics & Reach
+        <InfoPopover
+          label="Attendee type definitions"
+          title="Attendee Type Definitions"
+          items={ATTENDEE_TYPE_DEFINITIONS}
+        />
+      </h2>
       <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
         Counts and percentages based on survey response data
       </p>

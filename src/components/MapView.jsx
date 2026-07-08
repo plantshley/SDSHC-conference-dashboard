@@ -83,12 +83,14 @@ const MapView = ({ geoCityOverall }) => {
   const center = [44.5, -100.0]
   const zoom = 6
 
-  // Swap to a dark basemap in dark mode (Esri Dark Gray Canvas — reliable, no key/subdomain)
+  // Swap to a dark basemap in dark mode. CARTO "Dark Matter" (navigation-dark look);
+  // use the subdomain-less host — the {s} subdomain hosts (a/b/c.basemap.cartocdn.com)
+  // fail to resolve, which is what previously left the dark map blank.
   const tileUrl = isDark
-    ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
+    ? 'https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
     : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
   const tileAttribution = isDark
-    ? 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
+    ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
     : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 
   // Process city data - ONLY South Dakota cities
@@ -129,7 +131,7 @@ const MapView = ({ geoCityOverall }) => {
             radius={getRadius(location.count)}
             fillColor={bubbleColor}
             color="#fff"
-            weight={2}
+            weight={1}
             opacity={0.9}
             fillOpacity={0.7}
           >

@@ -3,7 +3,9 @@ import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, L
 import TopicInterestHeatmap from './TopicInterestHeatmap'
 import TopicEvolutionNetwork from './TopicEvolutionNetwork'
 import YearFilter from './YearFilter'
+import InfoPopover from './InfoPopover'
 import { getTopicColor, darkenColor } from '../constants/topicColors'
+import { TOPIC_CATEGORY_DEFINITIONS } from '../constants/definitions'
 
 export default function TopicsSection({ surveyData }) {
   const [selectedYear, setSelectedYear] = useState('all')
@@ -62,7 +64,14 @@ export default function TopicsSection({ surveyData }) {
 
   return (
     <section>
-      <h2>Topic Trends & Interest</h2>
+      <h2>
+        Topic Trends & Interest
+        <InfoPopover
+          label="Topic category definitions"
+          title="Topic Category Definitions"
+          items={TOPIC_CATEGORY_DEFINITIONS}
+        />
+      </h2>
       <p style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: '-12px', marginBottom: '20px' }}>
         Counts and percentages based on survey response data
       </p>

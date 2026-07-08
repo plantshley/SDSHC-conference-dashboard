@@ -137,7 +137,7 @@ function App() {
             fontStyle: 'italic',
             textAlign: 'center'
           }}>
-            Note: Registration and attendance numbers may not reflect all attendees such as students, youth, and walk-ins
+            Note: Registration and attendance numbers may not reflect all attendees such as students, youth, and walk-ins.
           </p>
         </div>
       </section>
