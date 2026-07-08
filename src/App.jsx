@@ -108,25 +108,25 @@ function App() {
               title="Total Registrations"
               value="1,656"
               subtitle="from years 2022-2026"
-              icon="🎟️"
+              icon={import.meta.env.BASE_URL + "ticket.png"}
             />
             <StatsCard
               title="High Satisfaction"
               value="91%"
               subtitle="334 of 366 respondents ranked ≥4 out of 5 stars"
-              icon="⭐"
+              icon={import.meta.env.BASE_URL + "satisfied.png"}
             />
             <StatsCard
               title="Knowledge Gain"
               value="85%"
               subtitle="312 of 366 respondents ranked ≥3 out of 4 stars"
-              icon="📚"
+              icon={import.meta.env.BASE_URL + "learn.png"}
             />
             <StatsCard
               title="Likely to Implement"
               value="97%"
               subtitle="321 of 332 respondents likely or very likely to make changes to operations"
-              icon="🌱"
+              icon={import.meta.env.BASE_URL + "implement.png"}
             />
           </div>
           <p style={{
